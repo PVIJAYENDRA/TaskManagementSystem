@@ -1,0 +1,31 @@
+<%-- Common navigation for authenticated pages --%>
+
+<nav class="navbar navbar-dark bg-dark flex-shrink-0">
+    <div class="container-fluid px-3 px-md-4 px-xl-5">
+
+        <div class="d-flex align-items-center flex-wrap gap-2 w-100">
+
+            <button type="button"
+                    class="btn btn-outline-light d-inline-flex align-items-center justify-content-center"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#appSidebar"
+                    aria-controls="appSidebar"
+                    aria-label="Open navigation menu">
+                <i class="bi bi-list fs-5 lh-1" aria-hidden="true"></i>
+            </button>
+
+            <a class="navbar-brand fw-bold text-wrap m-0"
+               href="${pageContext.request.contextPath}/dashboard">
+                <i class="bi bi-clipboard-check me-1" aria-hidden="true"></i>
+                Task Management System
+            </a>
+
+        </div>
+
+    </div>
+</nav>
+
+<%@ include file="/WEB-INF/views/common/sidebar.jspf" %>
+
+<%-- Load Bootstrap JavaScript once per page. --%>
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

@@ -1,0 +1,126 @@
+<%-- Common slide-out sidebar for authenticated pages --%>
+
+<%-- Identify the original servlet route when the request has been forwarded. --%>
+<c:set var="sidebarPath"
+       value="${requestScope['jakarta.servlet.forward.servlet_path']}" />
+<c:if test="${empty sidebarPath}">
+    <c:set var="sidebarPath" value="${pageContext.request.servletPath}" />
+</c:if>
+<c:set var="sidebarTasksOpen"
+       value="${sidebarPath eq '/tasks' or sidebarPath eq '/tasks/create'
+                or sidebarPath eq '/tasks/edit'}" />
+
+<aside class="offcanvas offcanvas-start text-bg-dark"
+       tabindex="-1"
+       id="appSidebar"
+       aria-labelledby="appSidebarLabel"
+       data-bs-theme="dark"
+       style="--bs-offcanvas-width: 320px;">
+
+    <div class="offcanvas-header border-bottom border-secondary">
+        <h2 class="offcanvas-title h5 fw-semibold mb-0" id="appSidebarLabel">
+            <i class="bi bi-clipboard-check text-info me-2" aria-hidden="true"></i>
+            Task Management
+        </h2>
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="offcanvas"
+                aria-label="Close navigation menu"></button>
+    </div>
+
+    <div class="offcanvas-body d-flex flex-column gap-3 p-3">
+
+        <%-- Expandable user profile --%>
+        <div class="bg-primary bg-opacity-25 rounded-3 p-3">
+            <button type="button"
+                    class="btn text-white d-flex align-items-center gap-3 w-100 p-0 text-start"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#sidebarProfile"
+                    aria-expanded="true"
+                    aria-controls="sidebarProfile">
+                <i class="bi bi-person-circle fs-1 text-light flex-shrink-0"
+                   aria-hidden="true"></i>
+                <span class="flex-grow-1 text-break">
+                    <span class="d-block fw-semibold">
+                        <c:out value="${sessionScope.fullName}" />
+                    </span>
+                    <small class="text-info">My Profile</small>
+                </span>
+                <i class="bi bi-chevron-down flex-shrink-0" aria-hidden="true"></i>
+            </button>
+
+            <div class="collapse show" id="sidebarProfile">
+                <c:if test="${not empty sessionScope.email}">
+                    <div class="border-top border-secondary mt-3 pt-3">
+                        <small class="d-block text-white-50 mb-1">Email</small>
+                        <div class="text-break">
+                            <c:out value="${sessionScope.email}" />
+                        </div>
+                    </div>
+                </c:if>
+            </div>
+        </div>
+
+        <%-- Main navigation --%>
+        <nav class="d-grid gap-2" aria-label="Main navigation">
+
+            <a href="${pageContext.request.contextPath}/dashboard"
+               class="btn ${sidebarPath eq '/dashboard' ? 'btn-primary' : 'btn-outline-light border-0'}
+                      d-flex align-items-center gap-3 text-start py-3"
+               aria-current="${sidebarPath eq '/dashboard' ? 'page' : 'false'}">
+                <i class="bi bi-speedometer2 fs-5" aria-hidden="true"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <button type="button"
+                    class="btn ${sidebarTasksOpen ? 'btn-primary' : 'btn-outline-light border-0'}
+                           d-flex align-items-center gap-3 text-start py-3"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#sidebarTasks"
+                    aria-expanded="${sidebarTasksOpen}"
+                    aria-controls="sidebarTasks">
+                <i class="bi bi-list-task fs-5" aria-hidden="true"></i>
+                <span class="flex-grow-1">My Tasks</span>
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>
+
+            <div class="collapse ${sidebarTasksOpen ? 'show' : ''}" id="sidebarTasks">
+                <div class="d-grid gap-1 ps-4 ms-2 border-start border-secondary">
+
+                    <a href="${pageContext.request.contextPath}/tasks"
+                       class="btn ${sidebarPath eq '/tasks' ? 'btn-primary' : 'btn-outline-light border-0'}
+                              text-start py-2"
+                       aria-current="${sidebarPath eq '/tasks' ? 'page' : 'false'}">
+                        <i class="bi bi-list-ul me-2" aria-hidden="true"></i>
+                        View Tasks
+                    </a>
+
+                    <a href="${pageContext.request.contextPath}/tasks/create"
+                       class="btn ${sidebarPath eq '/tasks/create' ? 'btn-primary' : 'btn-outline-light border-0'}
+                              text-start py-2"
+                       aria-current="${sidebarPath eq '/tasks/create' ? 'page' : 'false'}">
+                        <i class="bi bi-plus-circle me-2" aria-hidden="true"></i>
+                        Create Task
+                    </a>
+
+                </div>
+            </div>
+
+        </nav>
+
+        <%-- Keep logout pinned at the bottom of the sidebar. --%>
+        <div class="mt-auto pt-3 border-top border-secondary">
+            <form action="${pageContext.request.contextPath}/logout"
+                  method="post" class="m-0 d-grid">
+                <input type="hidden" name="csrfToken"
+                       value="<c:out value='${sessionScope.logoutToken}'/>">
+                <button type="submit"
+                        class="btn btn-outline-light d-flex align-items-center gap-3 text-start py-2">
+                    <i class="bi bi-box-arrow-right fs-5" aria-hidden="true"></i>
+                    Logout
+                </button>
+            </form>
+        </div>
+
+    </div>
+</aside>

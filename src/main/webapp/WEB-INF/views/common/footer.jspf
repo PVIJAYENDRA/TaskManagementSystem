@@ -1,0 +1,63 @@
+<%-- Common Footer --%>
+
+<footer
+	class="bg-dark text-white border-top border-3
+               border-primary mt-auto">
+
+	<div class="container-fluid px-3 px-md-4 px-xl-5 py-3">
+
+		<div
+			class="d-flex flex-column flex-md-row
+                    align-items-center justify-content-between gap-3">
+
+			<%-- Project Branding --%>
+
+			<div class="d-flex align-items-center gap-2">
+
+				<span
+					class="bg-primary rounded-3 p-2
+                             d-inline-flex align-items-center
+                             justify-content-center">
+
+					<i class="bi bi-check2-square fs-5 lh-1" aria-hidden="true"></i>
+
+				</span>
+
+				<div class="text-start">
+
+					<div class="fw-semibold">Task Management System</div>
+
+					<small class="text-white-50"> &copy; 2026 </small>
+
+				</div>
+
+			</div>
+
+			<%-- Developer Information --%>
+
+			<div
+				class="d-flex flex-wrap align-items-center
+                        justify-content-center gap-3">
+
+				<div class="text-center text-md-end">
+
+					<small class="d-block text-white-50"> Developed by </small> <span
+						class="fw-semibold"> Pathipati Vijayendra </span>
+
+				</div>
+
+				<a href="https://github.com/PVIJAYENDRA"
+					class="btn btn-outline-light btn-sm
+                          rounded-pill px-3"
+					target="_blank" rel="noopener noreferrer"> <i
+					class="bi bi-github me-1"></i> GitHub
+
+				</a>
+
+			</div>
+
+		</div>
+
+	</div>
+
+</footer>

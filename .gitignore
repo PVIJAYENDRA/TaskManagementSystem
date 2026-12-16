@@ -1,0 +1,25 @@
+# Eclipse workspace
+.metadata/
+
+# Java compiled files
+*.class
+*.war
+
+# Build directories
+build/
+bin/
+target/
+out/
+
+# Database credentials and local configuration
+.env
+.env.*
+*.launch
+db-local.properties
+
+# Log files
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
